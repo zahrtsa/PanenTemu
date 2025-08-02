@@ -36,12 +36,15 @@ html {
 }
 .nav-link {
   font-family: "Crimson Pro", serif;
+  
 }
+
 .nav-link,
 .btn {
   color: #ffffff !important;
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
+
 .navbar-nav .nav-link:hover {
   font-family: "Crimson Pro", serif;
   color: #66bb6a !important;
@@ -71,16 +74,17 @@ html {
   margin: 0 15px;
   display: inline-block;
 }
-/* Hilangkan pseudo-elemen bawaan pada dropdown */
 .nav-link.dropdown-toggle::after {
-  display: none; /* Menghilangkan ikon panah bawaan */
+  display: none;
 }
 li.nav-item.dropdown::marker {
-  content: ""; /* Hapus isi marker */
-  display: none; /* Sembunyikan marker */
+  content: "";
+
+  display: none;
 }
+
 .nav-link.dropdown-toggle::before {
-  display: none; /* Pastikan tidak ada pseudo-elemen tambahan */
+  display: none;
 }
 .dropdown-menu-custom {
   background-color: #004d00;
@@ -89,6 +93,9 @@ li.nav-item.dropdown::marker {
   list-style: none;
   margin: 0;
   overflow: hidden;
+  position: absolute; 
+  right: 0; 
+  z-index: 1000;
 }
 .dropdown-menu-custom .dropdown-item {
   padding: 10px 20px;
@@ -114,7 +121,7 @@ li.nav-item.dropdown::marker {
 .profile-container {
   position: relative;
   display: inline-block;
-  vertical-align: middle; /* Menyelaraskan secara vertikal dengan elemen lain */
+  vertical-align: middle;
 }
 
 .profile-image {
@@ -123,41 +130,110 @@ li.nav-item.dropdown::marker {
   border-radius: 50%;
   object-fit: cover;
 }
-/* Profile image untuk layar kecil */
-.profile-container-mobile {
-  display: none; /* Sembunyikan secara default */
-}
 
 .profile-container-mobile img {
-  width: 40px; /* Ukuran profile image */
+  width: 40px;
   height: 40px;
-  border-radius: 50%; /* Membuat lingkaran */
+  border-radius: 50%;
   object-fit: cover;
 }
+.profile-container-mobile {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+}
 
-/* Tampilkan profile image di layar kecil */
+.profile-container-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .dropdown-menu-custom {
+    right: 25px;
+  }
+  .dropdown-menu-custom .dropdown-item{
+    right: 15px;
+    width: 90%; 
+    margin-top: 10px; 
+  }
+}
 @media (max-width: 992px) {
   .profile-container-mobile {
     display: flex;
     align-items: center;
-    margin-right: 10px; /* Jarak dengan tombol menu */
+    position: fixed;
+    top: 2.5rem;
+    right: 80px;
+    z-index: 1050;
   }
 
   .navbar-toggler {
-    /* order: 2; Pastikan tombol menu tetap berada di sebelah kanan */
-  }
-
-  .profile-container-mobile {
-    order: 1; /* Profile image di sebelah kiri tombol menu */
+    border: none;
+    width: 35px;
+    height: 30px;
+    position: fixed;
+    top: 1.5rem;
+    right: 20px;
+    z-index: 1050;
   }
 }
+
+.toggler-icon {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  background-color: #fff;
+  top: -0px;
+  right: 10px;
+  z-index: 1000;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.toggler-icon::before,
+.toggler-icon::after {
+  content: '';
+  width: 30px;
+  height: 3px;
+  background-color: #fff;
+  position: absolute;
+  left: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.toggler-icon::before {
+  top: -8px;
+}
+
+.toggler-icon::after {
+  top: 8px;
+}
+
+.navbar-toggler.active .toggler-icon {
+  background-color: transparent;
+}
+
+.navbar-toggler.active .toggler-icon::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.navbar-toggler.active .toggler-icon::after {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
 
 .profile-image-arrow {
   position: absolute;
   bottom: 0;
   right: 0;
-  background-color: #198754; /* Hijau terang */
-  color: #004d00; /* Hijau gelap */
+  background-color: #198754;
+  color: #004d00;
   border-radius: 50%;
   border: 2px solid #004d00;
   width: 16px;
@@ -165,8 +241,8 @@ li.nav-item.dropdown::marker {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px; /* Ukuran ikon */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Bayangan opsional */
+  font-size: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .hero {
@@ -271,9 +347,9 @@ li.nav-item.dropdown::marker {
   .slider-container {
     position: relative;
     margin: -50px auto 0;
-    padding: 20px 10px; /* Mengatur padding agar tidak terlalu sempit */
+    padding: 20px 10px;
     z-index: 2;
-    gap: 10px; /* Mengurangi gap antar card */
+    gap: 10px;
   }
 
   .hero {
@@ -281,37 +357,31 @@ li.nav-item.dropdown::marker {
     z-index: 1;
   }
 
-  /* Card non-aktif menjadi lebih kecil */
   .slider-container .card:not(.active) {
-    transform: scale(0.9); /* Mengurangi ukuran card yang tidak aktif */
-    margin-right: 4px; /* Memberikan jarak antar card yang lebih dekat */
+    transform: scale(0.9);
+    margin-right: 4px;
   }
 
-  /* Card aktif diperbesar */
   .slider-container .card.active {
-    transform: scale(1.2); /* Membesarkan card yang aktif */
-    margin-left: 32px; /* Memberikan sedikit jarak kiri untuk card aktif */
-    margin-right: 32px; /* Memberikan sedikit jarak kanan untuk card aktif */
+    transform: scale(1.2);
+    margin-left: 32px;
+    margin-right: 32px;
   }
 
-  /* Margin khusus untuk card pertama yang aktif */
   .slider-container .card:first-child.active {
-    margin-left: 30px; /* Memberikan jarak kiri sedikit lebih besar untuk card pertama */
+    margin-left: 30px;
   }
 
-  /* Margin khusus untuk card terakhir yang aktif */
   .slider-container .card:last-child.active {
-    margin-right: 30px; /* Memberikan jarak kanan sedikit lebih besar untuk card terakhir */
+    margin-right: 30px;
   }
 
-  /* Jika card aktif adalah card pertama */
   .slider-container .card:first-child.active + .card:not(.active) {
-    margin-right: 20px; /* Memberikan margin kiri untuk card pertama agar tidak terlalu menempel */
+    margin-right: 20px;
   }
 
-  /* Jika card aktif adalah card terakhir */
   .slider-container .card:last-child.active + .card:not(.active) {
-    margin-left: 20px; /* Memberikan margin kanan untuk card terakhir agar tidak terlalu menempel */
+    margin-left: 20px;
   }
 }
 
@@ -427,7 +497,7 @@ li.nav-item.dropdown::marker {
   border: 1px solid #ddd;
   border-radius: 8px;
   font-family: Arial, sans-serif;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px #0000001a;
   position: relative;
   overflow: hidden;
   background-color: #fff;
@@ -522,15 +592,30 @@ li.nav-item.dropdown::marker {
   color: #333;
 }
 
+.btn-icnlove {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-love {
+  font-size: 1.5rem;
+  color: rgb(255, 0, 0);
+  transition: color 0.3s ease;
+}
+
 .whislist {
+  display: flex;
+  align-items: center;
+}
+.btn-icnlove .icon-love.fas {
   color: red;
 }
 
-.whislist i {
-  font-size: 20px;
-  color: red;
-  text-shadow: 0px 0px 1px rgba(0, 0, 0, 0.4);
-}
 
 .harga {
   display: flex;
@@ -1030,10 +1115,11 @@ color: inherit;
 .cardArtikel a:focus {
 outline: none;
 }
+
 .icon-chat {
   position: fixed;
   right: 20px;
-  bottom: 20px; /* Sama dengan jarak bottom card chat */
+  bottom: 20px;
   z-index: 9999;
 }
 .iconChat-custom {
@@ -1049,113 +1135,107 @@ outline: none;
   background-color: #c5c4c4;
   color: #555555;
 }
-/* Base styles for the chat container */
 .chat {
   position: fixed;
-  bottom: 20px; /* Sama dengan jarak bottom icon chat */
-  right: 80px; /* Jarak card dari icon chat */
+  bottom: 20px;
+  right: 80px;
   z-index: 1000;
-  max-height: 445px; /* Tinggi card */
-  max-width: 338px; /* Lebar card */
+  max-height: 445px;
+  max-width: 338px;
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  opacity: 0; /* Awalnya tersembunyi */
-  transform: translateY(10px); /* Posisi awal untuk animasi */
-  transition: opacity 0.3s ease, transform 0.3s ease; /* Transisi untuk smooth animation */
-  pointer-events: none; /* Nonaktifkan klik ketika tersembunyi */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
 }
 
-/* Ketika chat ditampilkan */
 .chat.show {
-  opacity: 1; /* Tampilkan elemen */
-  transform: translateY(0); /* Kembali ke posisi semula */
-  pointer-events: auto; /* Aktifkan klik */
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 .all-chat,
 .start-chat {
   transition: opacity 0.3s ease;
 }
 
-/* Card untuk elemen chat */
 .start-chat {
   width: 100%;
-  max-height: 445px; /* Sama dengan tinggi container chat */
+  max-height: 445px;
   background-color: #f8f9fa;
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  display: none; /* Awalnya disembunyikan */
+  display: none;
   flex-direction: column;
   overflow: hidden;
 }
 .start-chat.show {
   display: flex !important;
 }
-/* Header */
+
 .chat-header {
   display: flex;
   align-items: center;
-  padding: 6px; /* Perkecil padding header */
+  padding: 6px;
   background-color: white;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  position: relative; /* Untuk posisi absolut icon back */
+  position: relative;
 }
 
 .chat-header img {
-  width: 28px; /* Perkecil ukuran gambar profil */
+  width: 28px;
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  margin-left: 24px; /* Tambahkan lebih banyak jarak antara ikon dan gambar profil */
+  margin-left: 24px;
 }
 
 .chat-profile {
-  margin-left: 10px; /* Jarak teks profil dengan gambar */
+  margin-left: 10px;
 }
 
 .chat-profile h2 {
-  font-size: 0.8rem; /* Perkecil ukuran font nama */
+  font-size: 0.8rem;
   margin: 0;
   color: #333;
 }
 
 .chat-profile p {
-  font-size: 0.7rem; /* Perkecil ukuran font lokasi */
+  font-size: 0.7rem;
   margin: 0;
   color: #555;
 }
 
-/* Icon Back */
 .icon-chatBack {
   position: absolute;
-  left: 8px; /* Sesuaikan jarak ikon dari tepi kiri */
-  font-size: 18px; /* Perkecil ukuran font ikon */
-  color: #b0b0b0; /* Warna abu-abu muda */
-  padding: 6px; /* Tambahkan padding untuk memperluas area klik */
-  border-radius: 8px; /* Membuat bentuk bulat saat hover */
+  left: 8px;
+  font-size: 18px;
+  color: #b0b0b0;
+  padding: 6px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .icon-chatBack:hover {
-  color: #7a7a7a; /* Warna abu lebih gelap */
+  color: #7a7a7a;
 }
 
-/* Body */
 .chat-body {
   flex: 1;
-  padding: 10px; /* Spasi nyaman */
-  overflow-y: auto; /* Scroll otomatis jika konten terlalu banyak */
+  padding: 10px;
+  overflow-y: auto;
   background-color: #ffffff;
 }
 
-/* Pesan diterima */
 .message {
   display: flex;
   align-items: center;
-  margin-bottom: 10px; /* Jarak antar pesan tetap rapi */
+  margin-bottom: 10px;
 }
 
 .message.received {
@@ -1163,7 +1243,7 @@ outline: none;
 }
 
 .message.received img {
-  width: 35px; /* Ukuran gambar penerima */
+  width: 35px;
   height: 35px;
   border-radius: 50%;
   object-fit: cover;
@@ -1172,21 +1252,20 @@ outline: none;
 
 .message.received p {
   background-color: #f1f1f1;
-  padding: 8px 12px; /* Padding proporsional */
+  padding: 8px 12px;
   border-radius: 12px;
   font-size: 0.9rem;
   color: #333;
-  max-width: 80%; /* Panjang pesan menyesuaikan */
+  max-width: 80%;
   word-wrap: break-word;
 }
 
-/* Pesan dikirim */
 .message.sent {
   justify-content: flex-end;
-  text-align: left; /* Teks rata kiri */
+  text-align: left;
 }
 .message.sent img {
-  width: 35px; /* Ukuran gambar pengirim */
+  width: 35px;
   height: 35px;
   border-radius: 50%;
   object-fit: cover;
@@ -1196,10 +1275,10 @@ outline: none;
 .message.sent p {
   background-color: #198754;
   color: #fff;
-  padding: 8px 12px; /* Padding proporsional */
+  padding: 8px 12px;
   border-radius: 12px;
   font-size: 0.9rem;
-  max-width: 80%; /* Panjang pesan menyesuaikan */
+  max-width: 80%;
   word-wrap: break-word;
 }
 
@@ -1214,7 +1293,7 @@ outline: none;
 
 .input-message {
   flex: 1;
-  padding: 8px 12px; /* Padding yang nyaman */
+  padding: 8px 12px;
   font-size: 14px;
   border: 1px solid #ccc;
   border-radius: 25px;
@@ -1242,7 +1321,7 @@ outline: none;
 }
 .all-chat {
   width: 100%;
-  max-height: 445px; /* Sama dengan tinggi container chat */
+  max-height: 445px;
   background-color: #f8f9fa;
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -1269,7 +1348,7 @@ outline: none;
   border: 1px solid #b3b3b3;
   padding: 4px 8px;
   background-color: #fff;
-  width: 90%; /* Lebar lebih kecil */
+  width: 90%;
   margin: 0 auto;
 }
 .input-searchChat {
@@ -1297,17 +1376,17 @@ outline: none;
   display: flex;
   align-items: center;
   padding: 8px 10px;
-  border-bottom: 1px solid #eaeaea; /* Garis tipis antar pesan */
+  border-bottom: 1px solid #eaeaea;
 }
 .allchat-message:last-child {
-  border-bottom: none; /* Hilangkan garis di akhir */
+  border-bottom: none;
 }
 .allchat-message img {
   width: 35px;
   height: 35px;
-  border-radius: 50%; /* Bentuk lingkaran */
+  border-radius: 50%;
   object-fit: cover;
-  margin-right: 10px; /* Jarak dengan teks */
+  margin-right: 10px;
 }
 .message-info {
   flex: 1;
@@ -1324,7 +1403,7 @@ outline: none;
 }
 .message-time {
   font-size: 0.75rem;
-  color: #aaa; /* Warna abu */
+  color: #aaa;
   align-self: flex-start;
 }
 

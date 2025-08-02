@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panen Temu | Artikel</title>
-    <link rel="shortcut icon" href="../../img/logo/panenTemuPutih.png" type="image/x-icon">
+    <title>Panen Temu | Detail Artikel</title>
+    <link rel="shortcut icon" href="../../public/img/logo/panenTemuPutih.png" type="image/x-icon">
     <link
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
     rel="stylesheet"
@@ -14,19 +14,19 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
     rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../css/artikel/style.css" />
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../public/css/artikel/style.css" />
+    <link rel="stylesheet" href="../../public/css/style.css">
     <style>
         .content-container {
-            background-image: url("../../img/artikel/bag.png");
+            background-image: url("../../public/img/artikel/bag.png");
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
+    <!-- <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <img src="../../img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
+                <img src="../../public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
                 PANEN TEMU
             </a>
             <button
@@ -42,7 +42,7 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="./index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="../pelanggan/index.html">Beranda</a></li>
                 <li class="nav-item"><a class="nav-link" href="../product/allproduct.html">Produk</a></li>
                 <li class="nav-item"><a class="nav-link" href="../artikel/allartikel.html">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="../tentangKami.html">Tentang Kami</a></li>
@@ -51,15 +51,89 @@
                 <li class="nav-item hide-on-small"><a class="nav-link" href="#"><i class="bi bi-bell bell-custom"></i></a></i></li>
                 </ul>
                 <div class="vertical-divider hide-on-small"></div>
-                <img class="profile-image hide-on-small" src="../../img/profile/kucing-jamur.png" alt="" >
+                <img class="profile-image hide-on-small" src="../../public/img/profile/kucing-jamur.png" alt="" >
             </div>
         </div>
-    </nav>
+    </nav> -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+    <a class="navbar-brand" href="#">
+        <img src="/public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
+        PANEN TEMU
+    </a>
+<div class="profile-container-mobile d-lg-none">
+<div class="dropdown">
+    <a
+    class="nav-link dropdown-toggle"
+    href="#"
+    id="profileDropdownMobile"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    >
+    <div class="profile-container">
+        <img class="profile-image" src="/public/img/profile/kucing-jamur.png" alt="Profile">
+        <i class="fa-solid fa-angle-down profile-image-arrow"></i>
+    </div>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-custom dropdown-menu-end" aria-labelledby="profileDropdownMobile">
+    <li><a class="dropdown-item text-light" href="/views/pelanggan/profilePelanggan.html">Profile</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item text-light" href="/views/index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</a></li>
+    </ul>
+</div>
+</div>
+
+<button
+class="navbar-toggler"
+id="navbarToggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav"
+aria-controls="navbarNav"
+aria-expanded="false"
+aria-label="Toggle navigation"
+>
+<span class="toggler-icon"></span>
+</button>
+
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="/views/index.html">Beranda</a></li>
+    <li class="nav-item"><a class="nav-link" href="/views/product/allproduct.html">Produk</a></li>
+    <li class="nav-item"><a class="nav-link" href="/views/artikel/allartikel.html">Artikel</a></li>
+    <li class="nav-item"><a class="nav-link" href="/views/tentangKami.html">Tentang Kami</a></li>
+    <li class="nav-item hide-on-small"><a class="nav-link" href="#">Profile</a></li>
+
+    <li class="nav-item dropdown d-none d-lg-block">
+    <a
+        class="nav-link dropdown-toggle"
+        href="#"
+        role="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+    >
+        <div class="profile-container">
+        <img class="profile-image" src="/public/img/profile/kucing-jamur.png" alt="Profile">
+        <i class="fa-solid fa-angle-down profile-image-arrow"></i>
+        </div>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-custom">
+        <li><a class="dropdown-item text-light" href="/views/pelanggan/profilePelanggan.html">Profile</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-light" href="/views/index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</a></li>
+    </ul>
+    </li>
+</ul>
+</div>
+</div>
+</nav>
 
 <div class="container mt-4">
     <div class="row">
 
-        <div class="col-lg-8">
+        <div class="col-lg-8 p-4" >
             <nav class="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"> <a href="index.html" >Beranda</a></li>
@@ -74,7 +148,7 @@
 
             <div class="news-item mb-4">
                 <div class="news-image mb-3">
-                    <img src="../../img/artikel/fot arti3.jpg" alt="No Photo">
+                    <img src="../../public/img/artikel/fot arti3.jpg" alt="No Photo">
                 </div>
                 <div class="news-content">
                     <p class="paragraf-arti">
@@ -124,15 +198,66 @@
                 </div>
             </div>
         </div>
-
-        <div class="col-lg-4 sticky-sidebar">
-            <div class="cardarti category-card p-3">
-                <h3 class="card-title">Kategori</h3>
-                <div class="category-item">Teknologi</div>
-                <div class="category-item">Tips & Trik</div>
-                <div class="category-item">Berita Pertanian</div>
-                <div class="category-item">Pupuk</div>
+        
+<div class="col-lg-4">
+    <div class="main-sidebar">
+        <div class="sidebar">
+            <h2 class="sidebar-title">Terpopuler</h2>
+            <div class="popular-item">
+            <img src="../../public/img/artikel/fot arti1.jpg" alt="Article Image" class="popular-image">
+            <div class="popular-content">
+                <span class="popular-category">Infografik</span>
+                <a href="detailartikel.html"" class="popular-title">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+                <span class="popular-time">Jumat, 17 November 2023</span>
             </div>
+            </div>
+            <div class="popular-item">
+            <img src="../../public/img/artikel/tips6.jpeg" alt="Article Image" class="popular-image">
+            <div class="popular-content">
+                <span class="popular-category">Berita</span>
+                <a href="detailartikel.html"" class="popular-title">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+                <span class="popular-time">Sabtu, 25 Agustus 2024</span>
+            </div>
+            </div>
+            <div class="popular-item">
+            <img src="../../public/img/artikel/fot arti2.jpg" alt="Article Image" class="popular-image">
+            <div class="popular-content">
+                <span class="popular-category">Teknologi</span>
+                <a href="detailartikel.html" class="popular-title">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+                <span class="popular-time">Jumat, 17 November 2023</span>
+            </div>
+            </div>
+            <div class="popular-item">
+            <img src="../../public/img/artikel/tips5.jpeg" alt="Article Image" class="popular-image">
+            <div class="popular-content">
+                <span class="popular-category">Tips & Trik</span>
+                <a href="detailartikel.html" class="popular-title">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+                <span class="popular-time">Senin, 1 Mei 2024</span>
+            </div>
+            </div>
+        </div>
+        
+        <div class="sidebar2">
+            <h2 class="sidebar-title2">Kategori</h2>
+            <ul class="category-list2">
+            <li class="category-item2">
+                <a href="#" class="category-link2">Infografik</a>
+            </li>
+            <li class="category-item2">
+                <a href="#" class="category-link2">Berita</a>
+            </li>
+            <li class="category-item2">
+                <a href="#" class="category-link2">Teknologi</a>
+            </li>
+            <li class="category-item2">
+                <a href="#" class="category-link2">Tips & Trik</a>
+            </li>
+            <li class="category-item2">
+                <a href="#" class="category-link2">Lingkungan</a>
+            </li>
+            </ul>
+        </div>
+        </div>
         </div>
     </div>
 </div>
@@ -141,7 +266,7 @@
 <div class="container-footer">
     <div class="footer-content">
     <div class="footer-left">
-        <img src="../../img/artikel/panenTemuPutih.png" alt="Panen Temu Logo" class="logo-footer  hide-on-small" />
+        <img src="../../public/img/artikel/panenTemuPutih.png" alt="Panen Temu Logo" class="logo-footer  hide-on-small" />
         <div class="social-icons">
         <a href="https://instagram.com"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://facebook.com"><i class="fa-brands fa-facebook"></i></a>

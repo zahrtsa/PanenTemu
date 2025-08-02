@@ -1,6 +1,5 @@
-// Fungsi untuk membuat userId otomatis
 function generateUserId() {
-  const huruf = "USR"; // Menambahkan prefiks untuk User
+  const huruf = "USR";
   const today = new Date();
   const dateStr =
     today.getDate().toString().padStart(2, "0") +
@@ -14,14 +13,11 @@ function generateUserId() {
 
   return huruf + dateStr + randomChars;
 }
-
-// Menangani pengiriman form
 document
   .getElementById("registerForm")
   .addEventListener("submit", function (event) {
-    event.preventDefault(); // Mencegah form untuk disubmit secara default
+    event.preventDefault();
 
-    // Mengambil data dari form
     const profileImage = document.getElementById("profileImage").files[0];
     const nama = document.getElementById("nama").value;
     const password = document.getElementById("password").value;
@@ -29,38 +25,27 @@ document
     const role = document.getElementById("role").value;
     const alamat = document.getElementById("alamat").value;
 
-    // Membuat userId otomatis
     const userId = generateUserId();
-
-    // Membaca gambar sebagai data URL (untuk ditampilkan)
     const reader = new FileReader();
     reader.onloadend = function () {
-      // Menyimpan data dalam objek
       const userData = {
         nama: nama,
         password: password,
         nomorHp: nomorHp,
         role: role,
         alamat: alamat,
-        profileImage: reader.result, // Menyimpan gambar sebagai data URL
+        profileImage: reader.result,
         userId: userId,
       };
-
-      // Mengambil data yang ada dari localStorage atau inisialisasi sebagai objek kosong
       let usersData = JSON.parse(localStorage.getItem("usersData")) || {};
-
-      // Menambahkan data baru dengan userId sebagai key
       usersData[userId] = userData;
 
-      // Menyimpan data ke dalam localStorage
       localStorage.setItem("usersData", JSON.stringify(usersData));
-
-      // Redirect ke halaman view.html
-      window.location.href = "view.html"; // Ganti 'view.html' dengan halaman yang diinginkan
+      window.location.href = "view.html";
     };
 
     if (profileImage) {
-      reader.readAsDataURL(profileImage); // Membaca gambar jika ada
+      reader.readAsDataURL(profileImage);
     } else {
       const userData = {
         nama: nama,
@@ -71,13 +56,9 @@ document
         profileImage: null,
         userId: userId,
       };
-
-      // Menyimpan data ke dalam localStorage tanpa gambar
       let usersData = JSON.parse(localStorage.getItem("usersData")) || {};
       usersData[userId] = userData;
       localStorage.setItem("usersData", JSON.stringify(usersData));
-
-      // Redirect ke halaman view.html
-      window.location.href = "view.html"; // Ganti 'view.html' dengan halaman yang diinginkan
+      window.location.href = "view.html";
     }
   });

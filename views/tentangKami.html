@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panen Temu | Tentang Kami</title>
+    <link
+    rel="shortcut icon"
+    href="../public/img/logo/panenTemuPutih.png"type="image/x-icon"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"rel="stylesheet"/>
+    <script src="https://kit.fontawesome.com/06d7539743.js"crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.min.css"/>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <link rel="stylesheet" href="../public/css/style.css" />
+    <link rel="stylesheet" href="../public/css/tentangkami/style.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="#">
+            <img src="../public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
+            PANEN TEMU
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="../views/index.html">Beranda</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../views/product/allproduct.html">Produk</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../views/artikel/allartikel.html">Artikel</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../views/tentangKami.html">Tentang Kami</a></li>
+            </ul>
+            <div class="vertical-divider hide-on-small"></div>
+            <button class="btn btn-success ms-3" ><a href="./auth/Login.html" class="auth-link text-light">Masuk</a></button>
+            <button class="btn btn-outline-light ms-2" id ="daftarButton" >Daftar</a></button>
+          </div>
+        </div>
+      </nav>
+<section class="container my-5">
+    <div class="about-us d-flex flex-wrap align-items-center">
+    <div class="about-brand flex-grow-1 text-center">
+        <h1 class="brand display-4 fw-bold">PANEN TEMU</h1>
+    </div>
+    <div class="about-text flex-grow-1">
+        <h2 class="fw-bold">Tentang Kami</h2>
+        <p>
+            Panen Temu - Platform non-profit yang menghubungkan petani langsung
+            dengan konsumen, memungkinkan transaksi langsung di lahan pertanian
+            untuk hasil panen segar, harga adil, dan pemberdayaan petani kecil
+            tanpa perantara.
+        </p>
+    </div>
+    </div>
+
+    <div class="filosofi-logo d-flex flex-wrap align-items-center my-5">
+    <div class="filosofi-content d-flex align-items-center">
+        <div class="filosofi-text">
+        <h2 class="fw-bold">Makna Brand</h2>
+        <p>
+            Sesuai dengan namanya, yang terdiri dari 2 kosa kata yaitu "Panen"
+            dan "Temu" dimana akan diadakan pertemuan selama masa panen antara
+            petani dan pembeli.
+        </p>
+        <h2 class="fw-bold">Makna Logo</h2>
+        <p>
+            Memiliki bagian topi petani yang melambangkan sisi petani dan
+            terdapat daun diatasnya yang mengisyaratkan produk hasil panen.
+            Posisi topi petani terbalik dimana bagian runcingnya berada
+            dibawah dan ada lingkaran dibawahnya mempresentasikan sebagai
+            titik lokasi pertemuan antara petani dan pembeli.
+        </p>
+        </div>
+        <div class="logo-container">
+        <img
+            src="../public/img/logo/panenTemu-ttgkmi.png"
+            alt="Panen Temu Logo"
+            class="img-fluid"
+        />
+        </div>
+    </div>
+    </div>
+</section>
+<footer class="footer">
+    <div class="container-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <img src="../public/img/logo/panenTemuPutih.png" alt="Panen Temu Logo" class="logo-footer hide-on-small" />
+          <div class="social-icons">
+            <a href="https://instagram.com"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://whatsapp.com"><i class="fa-solid fa-phone"></i></a>
+            <a href="https://gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-address">
+          <p class="address">
+            Alamat: Budi Santoso, Jl. Merpati No. 45, RT 02 RW 08, Kel. Menteng, Kec. Menteng, Jakarta Pusat, DKI Jakarta 10310, Indonesia
+          </p>
+        </div>
+        <div class="footer-concept hide-on-small">
+          <h3>Konsep Panen-Temu</h3>
+          <p>Panen Temu - Platform non-profit yang menghubungkan petani langsung dengan konsumen, memungkinkan transaksi langsung di lahan pertanian untuk hasil panen segar, harga adil, dan pemberdayaan petani kecil tanpa perantara.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 <strong>AL-FURQON2</strong>. All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/public/js/dropdownNav.js"></script>
+  <script src="/public/js/sliderartikel.js"></script>
+  <script src="/public/js/regisPopup.js"></script>
+  <script src="/public/js/slider.js"></script>
+  <script src="/public/js/message.js" defer></script>
+  <script src="/public/js/iconlove.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

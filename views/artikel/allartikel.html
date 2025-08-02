@@ -5,15 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panen Temu | Artikel</title>
     <link rel="shortcut icon" href="../../public/img/logo/panenTemuPutih.png" type="image/x-icon">
-    <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
-    rel="stylesheet"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"rel="stylesheet"/>
     <script src="https://kit.fontawesome.com/06d7539743.js" crossorigin="anonymous"></script>
-    <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"rel="stylesheet"/>
     <link rel="stylesheet" href="../../public/css/artikel/style.css" />
     <link rel="stylesheet" href="../../public/css/style.css">
     <style>
@@ -23,7 +17,7 @@
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
+    <!-- <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand" href="#">
                 <img src="../../public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
@@ -42,7 +36,7 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/views/index.html">Beranda</a></li>
                 <li class="nav-item"><a class="nav-link" href="../product/allproduct.html">Produk</a></li>
                 <li class="nav-item"><a class="nav-link" href="../artikel/allartikel.html">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="../tentangKami.html">Tentang Kami</a></li>
@@ -54,7 +48,82 @@
                 <img class="profile-image hide-on-small" src="../../public/img/profile/kucing-jamur.png" alt="" >
             </div>
         </div>
-    </nav>
+    </nav> -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="/public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
+            PANEN TEMU
+        </a>
+
+    <div class="profile-container-mobile d-lg-none">
+    <div class="dropdown">
+        <a
+        class="nav-link dropdown-toggle"
+        href="#"
+        id="profileDropdownMobile"
+        role="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        >
+        <div class="profile-container">
+            <img class="profile-image" src="/public/img/profile/kucing-jamur.png" alt="Profile">
+            <i class="fa-solid fa-angle-down profile-image-arrow"></i>
+        </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-custom dropdown-menu-end" aria-labelledby="profileDropdownMobile">
+        <li><a class="dropdown-item text-light" href="/views/pelanggan/profilePelanggan.html">Profile</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-light" href="/views/index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</a></li>
+        </ul>
+    </div>
+    </div>
+
+    <button
+    class="navbar-toggler"
+    id="navbarToggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+    >
+    <span class="toggler-icon"></span>
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/views/index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/views/product/allproduct.html">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="/views/artikel/allartikel.html">Artikel</a></li>
+        <li class="nav-item"><a class="nav-link" href="/views/tentangKami.html">Tentang Kami</a></li>
+        <li class="nav-item hide-on-small"><a class="nav-link" href="#">Profile</a></li>
+
+        <li class="nav-item dropdown d-none d-lg-block">
+        <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+        >
+            <div class="profile-container">
+            <img class="profile-image" src="/public/img/profile/kucing-jamur.png" alt="Profile">
+            <i class="fa-solid fa-angle-down profile-image-arrow"></i>
+            </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item text-light" href="/views/pelanggan/profilePelanggan.html">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-light" href="/views/index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</a></li>
+        </ul>
+        </li>
+    </ul>
+    </div>
+</div>
+</nav>
 
 <div class="content-container">
     
@@ -62,8 +131,10 @@
     <p class="nama-main">Simak artikel terbaru dan pelajari Trik & tips serta berita terbaru tentang pertanian</p>
     <div class="search-box">
         <input type="text" placeholder="Cari Blog..." />
-        <button>Cari</button>
-    </div>
+        <button>
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
 
 
     <div class="content-wrapper my-4">
@@ -90,7 +161,6 @@
                     </a>
                 </div>
             </div>
-    
             
             <div class="col-md-6 col-lg-6">
                 <div class="row g-4">
@@ -146,7 +216,7 @@
             </div>
         </div>
     </div>
-</div>  
+</div> 
     
 
 <div class="container my-4">
@@ -180,7 +250,6 @@
             </div>
         </div>
 
-        
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="cardarti h-100 border-0 shadow-sm">
                 <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
@@ -194,7 +263,6 @@
             </div>
         </div>
 
-        
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="cardarti h-100 border-0 shadow-sm">
                 <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
@@ -208,7 +276,6 @@
             </div>
         </div>
 
-        
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="cardarti h-100 border-0 shadow-sm">
                 <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
@@ -222,7 +289,6 @@
             </div>
         </div>
 
-        
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="cardarti h-100 border-0 shadow-sm">
                 <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
@@ -236,7 +302,6 @@
             </div>
         </div>
 
-        
         <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="cardarti h-100 border-0 shadow-sm">
                 <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
@@ -249,37 +314,8 @@
             </a>
             </div>
         </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6">
-            <div class="cardarti h-100 border-0 shadow-sm">
-                <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
-                <img src="../../public/img/artikel/tips1.jpeg" class="cardarti-img-top" alt="Rice field">
-                <div class="cardarti-body">
-                    <p class="category-tag tips-trik">Tips & Trik</p>
-                    <h5 class="cardarti-title">Inovasi Pertanian Digital, Solusi Krisis Pangan di Tengah Lonjakan Harga Beras</h5>
-                    <p class="cardarti-date">Rabu, 9 Oktober 2024</p>
-                </div>
-            </a>
-            </div>
-        </div>
-
         
         <div class="col-lg-3 col-md-4 col-sm-6">
-            <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
-            <div class="cardarti h-100 border-0 shadow-sm">
-                <img src="../../public/img/artikel/fot arti7.jpg" class="cardarti-img-top" alt="Rice field">
-                <div class="cardarti-body">
-                    <p class="category-tag teknologi">Teknologi</p>
-                    <h5 class="cardarti-title">Inovasi Pertanian Digital, Solusi Krisis Pangan di Tengah Lonjakan Harga Beras</h5>
-                    <p class="cardarti-date">Rabu, 9 Oktober 2024</p>
-                </div>
-            </a>
-            </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6">
             <div class="cardarti h-100 border-0 shadow-sm">
                 <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
                 <img src="../../public/img/artikel/tips1.jpeg" class="cardarti-img-top" alt="Rice field">
@@ -291,35 +327,59 @@
             </a>
             </div>
         </div>
+</div>
+</div>
 
-        
-        <div class="col-lg-3 col-md-4 col-sm-6">
-            <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
-            <div class="cardarti h-100 border-0 shadow-sm">
-                <img src="../../public/img/artikel/fot arti7.jpg" class="cardarti-img-top" alt="Rice field">
-                <div class="cardarti-body">
-                    <p class="category-tag teknologi">Teknologi</p>
-                    <h5 class="cardarti-title">Inovasi Pertanian Digital, Solusi Krisis Pangan di Tengah Lonjakan Harga Beras</h5>
-                    <p class="cardarti-date">Rabu, 9 Oktober 2024</p>
-                </div>
-            </a>
-            </div>
-        </div>
+<div class="main-sdr-dktf">
 
-        <div class="col-lg-3 col-md-4 col-sm-6">
-            <div class="cardarti h-100 border-0 shadow-sm">
-                <a href="detailartikel.html" class="text-decoration-none text-reset d-block">
-                <img src="../../public/img/artikel/tips1.jpeg" class="cardarti-img-top" alt="Rice field">
-                <div class="cardarti-body">
-                    <p class="category-tag tips-trik">Tips & Trik</p>
-                    <h5 class="cardarti-title">Inovasi Pertanian Digital, Solusi Krisis Pangan di Tengah Lonjakan Harga Beras</h5>
-                    <p class="cardarti-date">Rabu, 9 Oktober 2024</p>
-                </div>
-            </a>
-            </div>
-        </div>
-
+<div class="sdr-pertama">
+    <div class="sdr-titleper">Terpopuler</div>
+    <div class="ppr-itemper">
+    <img src="../../public/img/artikel/fot arti3.jpg" alt="Pertanian Organik" class="popular-image">
+    <div class="ppr-ctnper">
+        <span class="ppr-ctgrper">Infografik</span>
+        <a href="detailartikel.html" class="ppr-tttleper text-decoration-none">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+        <span class="ppr-timeper">Jumat, 17 November 2023</span>
     </div>
+    </div>
+    <div class="ppr-itemper">
+        <img src="../../public/img/artikel/fot arti2.jpg" alt="Pertanian Organik" class="popular-image">
+        <div class="ppr-ctnper">
+            <span class="ppr-ctgrper">Infografik</span>
+            <a href="detailartikel.html" class="ppr-tttleper text-decoration-none">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+            <span class="ppr-timeper">Jumat, 17 November 2023</span>
+        </div>
+        </div>
+    <div class="ppr-itemper">
+        <img src="../../public/img/artikel/fot arti1.jpg" alt="Pertanian Organik" class="popular-image">
+        <div class="ppr-ctnper">
+            <span class="ppr-ctgrper ">Infografik</span>
+            <a href="detailartikel.html" class="ppr-tttleper text-decoration-none">Pertanian Organik untuk Meningkatkan Keberlanjutan Lingkungan</a>
+            <span class="ppr-timeper">Jumat, 17 November 2023</span>
+        </div>
+        </div>
+</div>
+
+<div class="sdr-kedua">
+    <div class="sdr-title2">Kategori</div>
+    <ul class="ctgr2-list2">
+    <li class="ctgr2-item2">
+        <a href="#" class="ctgr2-link2">Infografik</a>
+    </li>
+    <li class="ctgr2-item2">
+        <a href="#" class="ctgr2-link2">Berita</a>
+    </li>
+    <li class="ctgr2-item2">
+        <a href="#" class="ctgr2-link2">Teknologi</a>
+    </li>
+    <li class="ctgr2-item2">
+        <a href="#" class="ctgr2-link2">Tips & Trik</a>
+    </li>
+    <li class="ctgr2-item2">
+        <a href="#" class="ctgr2-link2">Lingkungan</a>
+    </li>
+    </ul>
+</div>
 </div>
 
 <footer class="footer">

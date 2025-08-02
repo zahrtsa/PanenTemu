@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panen Temu | Home </title>
+    <title>Panen Temu | Produk </title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.min.css">
     <link rel="shortcut icon" href="./public/img/logo/panenTemuPutih.png" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"rel="stylesheet"/>
     <script src="https://kit.fontawesome.com/06d7539743.js" crossorigin="anonymous"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.8/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.8/dist/sweetalert2.all.min.js"></script> 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
     <link rel="stylesheet" href="/public/css/style.css" />
@@ -66,21 +69,20 @@
       cursor: pointer;
   }
   .kategori-dropprdk {
-     padding:  10px 20px; /* Ruang dalam */
-     border: 1px solid transparent; /* Border transparan untuk efek */
-     border-radius: 5px; /* Sudut melengkung */
-     transition: background-color 0.3s, color 0.3s; /* Transisi halus */
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
   }
 
   .kategori-dropprdk.selected {
-    background-color: #95e492; /* Warna latar belakang saat dipilih */
-    color: white; /* Warna teks saat dipilih */
-    border: 1px solid #004d00; /* Border untuk tombol */
+    background-color: #95e492;
+    color: white;
+    border: 1px solid #004d00;
   }
 </style>
 </head>
   <body>
-    <nav class="navbar navbar-expand-lg">
+    <!-- <nav class="navbar navbar-expand-lg">
       <div class="container">
         <a class="navbar-brand" href="#">
           <img src="../../public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
@@ -103,27 +105,99 @@
                 <li class="nav-item"><a class="nav-link" href="#">Produk</a></li>
                 <li class="nav-item"><a class="nav-link" href="../artikel/allartikel.html">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="../tentangKami.html">Tentang Kami</a></li>
-            <li class="nav-item show-on-small"><a class="nav-link" href="#">Chat</a></li>
-            <li class="nav-item hide-on-small"><a class="nav-link" href="#"><i class="bi bi-bell bell-custom"></i></a></i></li>
           </ul>
           <div class="vertical-divider hide-on-small"></div>
           <button class="btn btn-success ms-3" ><a href="../auth/Login.html" class="auth-link text-light">Masuk</a></button>
-          <button class="btn btn-outline-light ms-2"><a href="../auth/RegistPembeli.html" class="auth-link text-light">Daftar</a></button>
+          <button class="btn btn-outline-light ms-2" id ="daftarButton" >Daftar</a></button>
         </div>
       </div>
-    </nav>
+    </nav> -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+          <a class="navbar-brand" href="#">
+              <img src="/public/img/logo/panenTemu-navbar.svg" alt="Logo Panen Temu" />
+              PANEN TEMU
+          </a>
 
+    <div class="profile-container-mobile d-lg-none">
+      <div class="dropdown">
+        <a
+          class="nav-link dropdown-toggle"
+          href="#"
+          id="profileDropdownMobile"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <div class="profile-container">
+            <img class="profile-image" src="/public/img/profile/kucing-jamur.png" alt="Profile">
+            <i class="fa-solid fa-angle-down profile-image-arrow"></i>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-custom dropdown-menu-end" aria-labelledby="profileDropdownMobile">
+          <li><a class="dropdown-item text-light" href="/views/pelanggan/profilePelanggan.html">Profile</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-light" href="/views/index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <button
+      class="navbar-toggler"
+      id="navbarToggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+    aria-label="Toggle navigation"
+    >
+    <span class="toggler-icon"></span>
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/views/index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/views/product/allproduct.html">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="/views/artikel/allartikel.html">Artikel</a></li>
+        <li class="nav-item"><a class="nav-link" href="/views/tentangKami.html">Tentang Kami</a></li>
+        <li class="nav-item hide-on-small"><a class="nav-link" href="#">Profile</a></li>
+
+        <li class="nav-item dropdown d-none d-lg-block">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <div class="profile-container">
+              <img class="profile-image" src="/public/img/profile/kucing-jamur.png" alt="Profile">
+              <i class="fa-solid fa-angle-down profile-image-arrow"></i>
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item text-light" href="/views/pelanggan/profilePelanggan.html">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-light" href="/views/index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
 
 
     <section>
       <section class="hero-allprdk">
-        <img class="hero-igallprdk" src="../../public/img/mainImage.jpg" alt="Main Hero Image">
+        <img class="hero-igallprdk" src="/public/img/produk/banner all.jpg" alt="Main Hero Image">
       </section>
     
       <section class="productallada">
         <div class="product-alldlmbox">
 
-          <div class="ctgrldrop">
+          <div class="row ctgrldrop">
             <input type="checkbox" id="check">
             <label for="check" class="checkbtn">
               <i class="fas fa-bars"></i>
@@ -164,9 +238,9 @@
                     </div>
                     <div class="hargaprdkall">
                       <i class="bi bi-tags-fill iconprdkall-price"></i>
-                      <p class="priceprdkall">Rp20.000/kg</p>
+                      <p class="priceprdkall">Rp15.000/kg</p>
                     </div>
-                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
+                    <p class="scaleprdk-all">Skala: Besar &gt;500m²</p>
                     <button class="btnprdk-panenall">
                       <i class="bi bi-clock bagdeprdk-panenall"></i>Panen
                     </button>
@@ -182,10 +256,40 @@
               <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
                 <div class="prdkalldt-card">
                   <div class="tandaall-organik">non Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
+                  <img src="../../public/img/produk/Bombai'.jpg" alt="Bombai" class="imgallprdk" />
                   <div class="cardprdkall-body">
                     <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
+                      <h5 class="prdkall-name">Bawang Bombai</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp10.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Kecil &gt;500m²</p>
+                    <button class="btnprdakall-akanpanen">
+                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>2 Hari Lagi Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Pagaralam, Sumatera
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">Organik</div>
+                  <img src="../../public/img/produk/Buncis'.jpeg" alt="Buncis" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Buncis</h5>
                       <div class="whislist-allprdk">
                         <button class="btnprdkall-icnlove">
                           <i class="far fa-heart iconprdkall-love"></i>
@@ -196,9 +300,39 @@
                       <i class="bi bi-tags-fill iconprdkall-price"></i>
                       <p class="priceprdkall">Rp20.000/kg</p>
                     </div>
-                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
+                    <p class="scaleprdk-all">Skala: Kecil &gt;500m²</p>
+                    <button class="btnprdk-panenall">
+                      <i class="bi bi-clock bagdeprdk-panenall"></i>Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Solo, Yogyakarta
+                    </div>
+                  </div>
+                </div>
+              </div>
+    
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">non Organik</div>
+                  <img src="../../public/img/produk/Bwg Merah'.jpeg" alt="Bawang Merah" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Bawang Merah</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp35.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Besar &lg;500m²</p>
                     <button class="btnprdakall-akanpanen">
-                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>3 Hari Lagi Panen
+                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>9 Hari Lagi Panen
                     </button>
                     <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
                     <div class="locationprdkall">
@@ -212,10 +346,10 @@
               <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
                 <div class="prdkalldt-card">
                   <div class="tandaall-organik">Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
+                  <img src="../../public/img/produk/Cabai Rawit'.jpeg"  alt="Cabai rawit" class="imgallprdk" />
                   <div class="cardprdkall-body">
                     <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
+                      <h5 class="prdkall-name">Cabai Rawit</h5>
                       <div class="whislist-allprdk">
                         <button class="btnprdkall-icnlove">
                           <i class="far fa-heart iconprdkall-love"></i>
@@ -233,7 +367,7 @@
                     <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
                     <div class="locationprdkall">
                       <i class="bi bi-geo-alt-fill"></i>
-                      Bandung, Jawa Barat
+                      Bantul, Yogyakarta
                     </div>
                   </div>
                 </div>
@@ -242,10 +376,40 @@
               <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
                 <div class="prdkalldt-card">
                   <div class="tandaall-organik">non Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
+                  <img src="../../public/img/produk/Jagung'.jpeg" alt="Jagung" class="imgallprdk" />
                   <div class="cardprdkall-body">
                     <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
+                      <h5 class="prdkall-name">Jangung</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp12.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
+                    <button class="btnprdakall-akanpanen">
+                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>5 Hari Lagi Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Garut, Jawa Barat
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">Organik</div>
+                  <img src="../../public/img/produk/Terong'.jpeg" alt="Terong" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Terong</h5>
                       <div class="whislist-allprdk">
                         <button class="btnprdkall-icnlove">
                           <i class="far fa-heart iconprdkall-love"></i>
@@ -257,8 +421,128 @@
                       <p class="priceprdkall">Rp20.000/kg</p>
                     </div>
                     <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
+                    <button class="btnprdk-panenall">
+                      <i class="bi bi-clock bagdeprdk-panenall"></i>Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Sukabumi, Jawa Barat
+                    </div>
+                  </div>
+                </div>
+              </div>
+    
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">non Organik</div>
+                  <img src="../../public/img/produk/Wortel'.jpeg" alt="wortel" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Wortel</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp7.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Besar &gt;500m²</p>
                     <button class="btnprdakall-akanpanen">
-                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>3 Hari Lagi Panen
+                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>1 Hari Lagi Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Bogor, Jawa Timur
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">non Organik</div>
+                  <img src="../../public/img/produk/Bombai'.jpg" alt="Bombai" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Bawang Bombai</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp10.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
+                    <button class="btnprdakall-akanpanen">
+                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>2 Hari Lagi Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Pagaralam, Sumatera
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">Organik</div>
+                  <img src="../../public/img/produk/Buncis'.jpeg" alt="Buncis" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Buncis</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp20.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Besar &gt;500m²</p>
+                    <button class="btnprdk-panenall">
+                      <i class="bi bi-clock bagdeprdk-panenall"></i>Panen
+                    </button>
+                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
+                    <div class="locationprdkall">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      Solo, Yogyakarta
+                    </div>
+                  </div>
+                </div>
+              </div>
+    
+              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
+                <div class="prdkalldt-card">
+                  <div class="tandaall-organik">non Organik</div>
+                  <img src="../../public/img/produk/Bwg Merah'.jpeg" alt="Bawang Merah" class="imgallprdk" />
+                  <div class="cardprdkall-body">
+                    <div class="prdkall-header">
+                      <h5 class="prdkall-name">Bawang Merah</h5>
+                      <div class="whislist-allprdk">
+                        <button class="btnprdkall-icnlove">
+                          <i class="far fa-heart iconprdkall-love"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="hargaprdkall">
+                      <i class="bi bi-tags-fill iconprdkall-price"></i>
+                      <p class="priceprdkall">Rp35.000/kg</p>
+                    </div>
+                    <p class="scaleprdk-all">Skala: Besar &gt;500m²</p>
+                    <button class="btnprdakall-akanpanen">
+                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>9 Hari Lagi Panen
                     </button>
                     <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
                     <div class="locationprdkall">
@@ -272,10 +556,10 @@
               <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
                 <div class="prdkalldt-card">
                   <div class="tandaall-organik">Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
+                  <img src="../../public/img/produk/Cabai Rawit'.jpeg"  alt="Cabai rawit" class="imgallprdk" />
                   <div class="cardprdkall-body">
                     <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
+                      <h5 class="prdkall-name">Cabai Rawit</h5>
                       <div class="whislist-allprdk">
                         <button class="btnprdkall-icnlove">
                           <i class="far fa-heart iconprdkall-love"></i>
@@ -293,126 +577,19 @@
                     <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
                     <div class="locationprdkall">
                       <i class="bi bi-geo-alt-fill"></i>
-                      Bandung, Jawa Barat
+                      Bantul, Yogyakarta
                     </div>
                   </div>
                 </div>
               </div>
-    
-              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
-                <div class="prdkalldt-card">
-                  <div class="tandaall-organik">non Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
-                  <div class="cardprdkall-body">
-                    <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
-                      <div class="whislist-allprdk">
-                        <button class="btnprdkall-icnlove">
-                          <i class="far fa-heart iconprdkall-love"></i>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="hargaprdkall">
-                      <i class="bi bi-tags-fill iconprdkall-price"></i>
-                      <p class="priceprdkall">Rp20.000/kg</p>
-                    </div>
-                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
-                    <button class="btnprdakall-akanpanen">
-                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>3 Hari Lagi Panen
-                    </button>
-                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
-                    <div class="locationprdkall">
-                      <i class="bi bi-geo-alt-fill"></i>
-                      Probolinggo, Jawa Timur
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
-                <div class="prdkalldt-card">
-                  <div class="tandaall-organik">Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
-                  <div class="cardprdkall-body">
-                    <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
-                      <div class="whislist-allprdk">
-                        <button class="btnprdkall-icnlove">
-                          <i class="far fa-heart iconprdkall-love"></i>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="hargaprdkall">
-                      <i class="bi bi-tags-fill iconprdkall-price"></i>
-                      <p class="priceprdkall">Rp20.000/kg</p>
-                    </div>
-                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
-                    <button class="btnprdk-panenall">
-                      <i class="bi bi-clock bagdeprdk-panenall"></i>Panen
-                    </button>
-                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
-                    <div class="locationprdkall">
-                      <i class="bi bi-geo-alt-fill"></i>
-                      Bandung, Jawa Barat
-                    </div>
-                  </div>
-                </div>
-              </div>
-    
-              <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 col-6">
-                <div class="prdkalldt-card">
-                  <div class="tandaall-organik">non Organik</div>
-                  <img src="../../public/img/produk/Brokoli.jpeg" alt="Brokoli" class="imgallprdk" />
-                  <div class="cardprdkall-body">
-                    <div class="prdkall-header">
-                      <h5 class="prdkall-name">Brokoli</h5>
-                      <div class="whislist-allprdk">
-                        <button class="btnprdkall-icnlove">
-                          <i class="far fa-heart iconprdkall-love"></i>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="hargaprdkall">
-                      <i class="bi bi-tags-fill iconprdkall-price"></i>
-                      <p class="priceprdkall">Rp20.000/kg</p>
-                    </div>
-                    <p class="scaleprdk-all">Skala: Kecil &lt;500m²</p>
-                    <button class="btnprdakall-akanpanen">
-                      <i class="bi bi-clock bagdeprdkalla-akanpanen"></i>3 Hari Lagi Panen
-                    </button>
-                    <a href="#" class="btnprdk-chatall">Chat Sekarang</a>
-                    <div class="locationprdkall">
-                      <i class="bi bi-geo-alt-fill"></i>
-                      Probolinggo, Jawa Timur
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <script src="/public/js/iconlovearti.js"></script>
               <script>
-                  var btnsIcnLove = document.querySelectorAll('.btnprdkall-icnlove');
-
-                  btnsIcnLove.forEach(function (btn) {
-                      btn.addEventListener('click', function () {
-                          var icon = btn.querySelector(".iconprdkall-love");
-                          if (icon.classList.contains("far")) {
-                              icon.classList.remove("far");
-                              icon.classList.add("fas");
-                              icon.style.color = "red";
-                          } else {
-                              icon.classList.remove("fas");
-                              icon.classList.add("far");
-                              icon.style.color = "";
-                          }
-                      });
-                  });
                   function selectCategory(element) {
-                      // Menghapus kelas 'selected' dari semua kategori
                       var categories = document.querySelectorAll('.kategori-dropprdk');
                       categories.forEach(function (category) {
                           category.classList.remove('selected');
                       });
 
-                      // Menambahkan kelas 'selected' pada kategori yang diklik
                       element.classList.add('selected');
                   }
               </script>
@@ -480,7 +657,7 @@
               <button type="button" class="btn btn-facebook">
                 <i class="bi bi-facebook"></i> Facebook
               </button>
-            </div>
+              </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
@@ -490,7 +667,36 @@
       </div>
     </div>
     
-
+    <script >document.getElementById('daftarButton').addEventListener('click', function () {
+      Swal.fire({
+        title: 'Pilih Jenis Pendaftaran',
+        html: `
+          <p>Silakan pilih untuk mendaftar sebagai:</p>
+          <div style="text-align: center;">
+            <button id="daftarPembeli" class="btn btn-primary mx-2">Pembeli</button>
+            <button id="daftarPetani" class="btn btn-success mx-2">Petani</button>
+          </div>
+        `,
+        showConfirmButton: false,
+        showCancelButton: false,
+        customClass: {
+          popup: 'custom-popup',
+        },
+        willOpen: () => {
+          const pembeliBtn = Swal.getPopup().querySelector('#daftarPembeli');
+          pembeliBtn.addEventListener('click', () => {
+            window.location.href = '../auth/registpembeli.html';
+          });
+          const petaniBtn = Swal.getPopup().querySelector('#daftarPetani');
+          petaniBtn.addEventListener('click', () => {
+            window.location.href = '../auth/registpetani.html';
+          });
+        },
+        showCloseButton: true,
+        closeButtonHtml: '&times;',
+      });
+    });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

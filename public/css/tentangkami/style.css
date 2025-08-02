@@ -1,0 +1,122 @@
+
+.about-us {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .about-brand {
+    max-width: 40%;
+    text-align: center;
+  }
+  
+  .brand {
+    font-family: "Crimson Pro", serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #004d00 !important;
+    font-weight: bold;
+    font-size: 2.5rem;
+    margin: 0;
+  }
+  
+  .about-text {
+    max-width: 60%;
+    padding-left: 20px;
+  }
+  
+  .about-text h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+  
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .filosofi-logo {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .filosofi-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  .filosofi-text {
+    max-width: 60%;
+    padding-right: 20px;
+  }
+  
+  .logo-container {
+    max-width: 40%;
+    text-align: center;
+  }
+  
+  .filosofi-logo img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .about-us,
+    .filosofi-logo {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+  
+    .about-brand,
+    .about-text,
+    .filosofi-text,
+    .logo-container {
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  
+    .brand {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  
+    .about-text h2,
+    .filosofi-text h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+  
+    .about-text p,
+    .filosofi-text p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+  
+    .filosofi-logo img {
+      max-width: 70%;
+      height: auto;
+      margin: 10px auto;
+    }
+  
+    .filosofi-content {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .filosofi-text {
+      text-align: center;
+    }
+  
+    .logo-container {
+      text-align: center;
+    }
+  }

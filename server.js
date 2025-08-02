@@ -19,11 +19,7 @@ app.use("/views", express.static(path.join(__dirname, "views")));
 
 // Specific routes
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "pelanggan", "index.html"));
-});
-
-app.get("/product/allproduct.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "product", "allproduct.html"));
+  res.sendFile(path.join(__dirname, "views", "index.html"));
 });
 
 // Socket.io
